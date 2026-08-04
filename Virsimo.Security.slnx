@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/bench/">
+    <Project Path="bench/Virsimo.Security.Bench/Virsimo.Security.Bench.csproj" />
+    <Project Path="src/Virsimo.Security/Virsimo.Security.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Virsimo.Security.Tests/Virsimo.Security.Tests.csproj" />
+  </Folder>
+</Solution>

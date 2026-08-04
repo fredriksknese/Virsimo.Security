@@ -1,0 +1,14 @@
+* text=auto
+
+*.cs text diff=csharp
+*.csproj text
+*.sln text eol=crlf
+*.json text
+*.md text
+*.yml text
+*.editorconfig text
+
+*.png binary
+*.jpg binary
+*.nupkg binary
+*.snupkg binary

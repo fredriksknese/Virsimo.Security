@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net11.0</TargetFramework>
+    <LangVersion>14.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <IsTrimmable>true</IsTrimmable>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Package">
+    <PackageId>Virsimo.Security</PackageId>
+    <Version>0.0.5</Version>
+    <Authors>Fredrik Karlsson</Authors>
+    <Company>Virsimo</Company>
+    <Product>Virsimo.Security</Product>
+    <Description>Curve25519 (X25519) key agreement, AES-256-CBC and SHA-256 helpers for .NET. RFC 7748 conformant scalar multiplication with a small convenience layer over base64-encoded keys and ciphertexts.</Description>
+    <PackageTags>curve25519;x25519;ecdh;aes;sha256;cryptography;encryption</PackageTags>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE.txt</PackageLicenseFile>
+    <Copyright>Copyright (c) 2026 Fredrik Karlsson. All rights reserved.</Copyright>
+    <PackageProjectUrl>https://github.com/fredriksknese/Virsimo.Security</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/fredriksknese/Virsimo.Security</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Symbols and source link">
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE.txt" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>
