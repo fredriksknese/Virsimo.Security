@@ -20,6 +20,8 @@ public static class AES
     /// <summary>Required key size, in bytes.</summary>
     public const int KeySize = 32;
 
+    private static ReadOnlySpan<byte> Utf8Bom => [0xEF, 0xBB, 0xBF];
+
     /// <inheritdoc cref="Encrypt(byte[], string)"/>
     public static string Encrypt(string plainText, string password)
     {
@@ -63,11 +65,23 @@ public static class AES
 
     /// <summary>Decrypts and decodes the plaintext as UTF-8.</summary>
     /// <remarks>
-    /// Bytes that are not valid UTF-8 are replaced with U+FFFD and cannot be recovered.
-    /// Use <see cref="DecryptBytes(byte[], byte[])"/> for binary payloads.
+    /// A leading UTF-8 byte order mark is stripped. Bytes that are not valid UTF-8 are replaced
+    /// with U+FFFD and cannot be recovered — use <see cref="DecryptBytes(byte[], byte[])"/> for
+    /// binary payloads.
     /// </remarks>
-    public static string Decrypt(byte[] encryptedTextBytes, byte[] key) =>
-        Encoding.UTF8.GetString(DecryptBytes(encryptedTextBytes, key));
+    public static string Decrypt(byte[] encryptedTextBytes, byte[] key)
+    {
+        ReadOnlySpan<byte> plainText = DecryptBytes(encryptedTextBytes, key);
+
+        // 0.0.4 decoded through a StreamReader, which detects and strips a leading BOM.
+        // Preserve that so text written by 0.0.4 decodes to the same string here.
+        if (plainText.StartsWith(Utf8Bom))
+        {
+            plainText = plainText[Utf8Bom.Length..];
+        }
+
+        return Encoding.UTF8.GetString(plainText);
+    }
 
     /// <inheritdoc cref="Decrypt(byte[], byte[])"/>
     public static string Decrypt(string encryptedText, string key)

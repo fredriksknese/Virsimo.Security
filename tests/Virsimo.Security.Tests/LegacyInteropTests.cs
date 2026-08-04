@@ -161,6 +161,22 @@ public class LegacyInteropTests
     }
 
     [Fact]
+    public void LeadingBomIsStrippedLikeLegacy()
+    {
+        // 0.0.4 decoded through a StreamReader, which strips a leading UTF-8 BOM. The current
+        // version must agree, or text written by 0.0.4 would decode with a stray U+FEFF.
+        byte[] key = Key();
+        byte[] payload = [0xEF, 0xBB, 0xBF, .. "hello"u8];
+        byte[] cipherText = Convert.FromBase64String(AES.Encrypt(payload, key));
+
+        Assert.Equal("hello", AES.Decrypt(cipherText, key));
+        Assert.Equal(LegacyAssembly.AesDecrypt(cipherText, key), AES.Decrypt(cipherText, key));
+
+        // The raw bytes are still recoverable through DecryptBytes.
+        Assert.Equal(payload, AES.DecryptBytes(cipherText, key));
+    }
+
+    [Fact]
     public void BinaryPayloads_LegacyCorruptsThem_CurrentDoesNot()
     {
         // 0.0.4 only exposed a string-returning Decrypt, so non-UTF8 bytes came back mangled

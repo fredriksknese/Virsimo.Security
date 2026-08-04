@@ -18,6 +18,8 @@ is covered by tests that load the published 0.0.4 assembly side by side.
   silently produced an empty string. Both are now rejected with a clear
   `ArgumentOutOfRangeException`.
 - The `RandomNumberGenerator` instances created per call were never disposed.
+- `AES.Decrypt` now strips a leading UTF-8 byte order mark, matching what 0.0.4's `StreamReader`
+  did, so text written by 0.0.4 decodes to the same string.
 
 ### Changed
 
