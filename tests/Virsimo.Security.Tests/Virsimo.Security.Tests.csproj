@@ -22,8 +22,8 @@
     <!-- The published 0.0.4 assembly, kept verbatim for wire-compatibility tests. It shares its
          simple name with the current build, so it is loaded into an isolated AssemblyLoadContext
          at runtime (see LegacyAssembly) rather than referenced at compile time. -->
-    <None Include="..\..\legacy\Virsimo.Security.0.0.4.dll"
-          Link="legacy\Virsimo.Security.0.0.4.dll"
+    <None Include="../../legacy/Virsimo.Security.0.0.4.dll"
+          Link="legacy/Virsimo.Security.0.0.4.dll"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 

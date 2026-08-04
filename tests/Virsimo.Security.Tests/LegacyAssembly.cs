@@ -15,7 +15,8 @@ namespace Virsimo.Security.Tests;
 public static class LegacyAssembly
 {
     // Kept in a subdirectory of the output so the host never probes it as a normal reference.
-    private const string RelativePath = @"legacy\Virsimo.Security.0.0.4.dll";
+    private const string SubDirectory = "legacy";
+    private const string FileName = "Virsimo.Security.0.0.4.dll";
 
     private static readonly Assembly Legacy = Load();
 
@@ -30,7 +31,7 @@ public static class LegacyAssembly
     private static Assembly Load()
     {
         string directory = Path.GetDirectoryName(typeof(LegacyAssembly).Assembly.Location)!;
-        string path = Path.Combine(directory, RelativePath);
+        string path = Path.Combine(directory, SubDirectory, FileName);
 
         if (!File.Exists(path))
         {

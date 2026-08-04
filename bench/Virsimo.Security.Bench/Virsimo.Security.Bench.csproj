@@ -16,8 +16,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\..\legacy\Virsimo.Security.0.0.4.dll"
-          Link="legacy\Virsimo.Security.0.0.4.dll"
+    <None Include="../../legacy/Virsimo.Security.0.0.4.dll"
+          Link="legacy/Virsimo.Security.0.0.4.dll"
           CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
